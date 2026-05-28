@@ -32,7 +32,7 @@ router.post('/', protect, async (req, res) => {
 
     const record = new IssuanceRecord({
       ...req.body,
-      status: req.body.status || 'Pending' // Match your model default
+      status: req.body.status || 'Approved'
     });
     
     const saved = await record.save();

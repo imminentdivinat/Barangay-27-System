@@ -1,4 +1,3 @@
-// models/IssuanceRecord.js - UPDATE documentType enum ONLY
 const mongoose = require('mongoose');
 
 const issuanceRecordSchema = new mongoose.Schema({
@@ -12,7 +11,7 @@ const issuanceRecordSchema = new mongoose.Schema({
         'Barangay Certification',  // ✅ ADDED
         'Cedula',
         'Certificate of Residency', 
-        'Indigency', 
+        'Indigency Certificate', 
         'Business Permit',         // ✅ COMMON
         'Other'
       ],
@@ -24,8 +23,8 @@ const issuanceRecordSchema = new mongoose.Schema({
   issuedBy: { type: String, required: true },  // ✅ Added for your data
   status: { 
     type: String, 
-    enum: ['Pending', 'Issued', 'Cancelled'],
-    default: 'Pending'
+    enum: ['Approved', 'Issued', 'Cancelled'],
+    default: 'Approved'
   }
 }, { timestamps: true });
 

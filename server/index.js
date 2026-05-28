@@ -1,8 +1,8 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const cors = require("cors");
+const path = require("path");
 const connectDB = require("./config/db");
-require("dotenv").config();
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 
@@ -12,11 +12,8 @@ app.use(express.json());
 
 // Test route
 app.get("/", (req, res) => {
-  res.send("Barangay API is running ✅");
+  res.send("Barangay API is running");
 });
-
-// Connect DB
-connectDB();
 
 // SAFE ROUTES - Only load what exists
 const authRoutes = require("./routes/auth");
@@ -29,13 +26,19 @@ app.use("/api/residents", residentRoutes);
 try {
   const issuanceRecordRoutes = require("./routes/issuanceRecords");
   app.use("/api/issuance-records", issuanceRecordRoutes);
-  console.log("✅ Issuance Records API loaded!");
+  console.log("Issuance Records API loaded!");
 } catch (error) {
-  console.log("⚠️  Issuance Records not loaded:", error.message);
+  console.log("Issuance Records not loaded:", error.message);
   // Create basic endpoints without file dependency
   app.get("/api/issuance-records", (req, res) => res.json([]));
   app.post("/api/issuance-records", (req, res) => res.status(501).json({ message: "Not implemented" }));
 }
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT} 🎉`));
+
+const startServer = async () => {
+  await connectDB();
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+};
+
+startServer();
